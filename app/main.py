@@ -24,7 +24,11 @@ async def _read_csv(file: UploadFile):
     if file.filename and not file.filename.lower().endswith(".csv"):
         raise HTTPException(400, "Upload must be a .csv file")
     try:
-        return parse_csv(await file.read())
+        start = time.perf_counter()
+        parsed_result = parse_csv(await file.read())
+        end = time.perf_counter() - start
+        logging.info(f"parsed {len(parsed_result)} rows in {end - start} seconds")
+        return parsed_result
     except CSVValidationError as exc:
         raise HTTPException(422, {"message": "CSV validation failed", "errors": exc.errors})
 
