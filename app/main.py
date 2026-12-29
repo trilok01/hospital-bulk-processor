@@ -27,7 +27,7 @@ async def _read_csv(file: UploadFile):
         start = time.perf_counter()
         parsed_result = parse_csv(await file.read())
         end = time.perf_counter() - start
-        logging.info(f"parsed {len(parsed_result)} rows in {end - start} seconds")
+        print(f"parsed {len(parsed_result)} rows in {end - start} seconds")
         return parsed_result
     except CSVValidationError as exc:
         raise HTTPException(422, {"message": "CSV validation failed", "errors": exc.errors})
