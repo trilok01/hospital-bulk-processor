@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from . import config
 from .csv_utils import CSVValidationError, parse_csv
 from .service import BulkService, UpstreamError
-
+import time
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
