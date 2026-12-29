@@ -136,7 +136,10 @@ class BulkService:
         last = "unknown error"
         for attempt in range(config.MAX_RETRIES + 1):
             try:
+                start = time.perf_counter()
                 r = await self.client.request(method, url, **kw)
+                end = time.perf_counter() - start
+                print(f'Upstream api call: url: {url}, status: {r.status_code}, elapsed: {end}')
                 if r.status_code < 500 and r.status_code != 429:
                     return r
                 last = f"HTTP {r.status_code}"
